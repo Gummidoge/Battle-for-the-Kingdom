@@ -1,5 +1,5 @@
 README
-(updated 11/26/2026)
+(updated 11/28/2026)
 
 # Object-Oriented Programming Team Project | Battle for the Kingdom
 
