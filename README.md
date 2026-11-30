@@ -1,5 +1,5 @@
 README
-(updated 11/26/2026)
+(updated 11/28/2026)
 
 # Object-Oriented Programming Team Project | Battle for the Kingdom
 
@@ -58,8 +58,9 @@ Some of the more prominent classes used in the program are listed below.
 Our package layout closely follows what was recommended by our previous project's guide. 
 
 - App: Includes the `Main.java` file
-- Model: Holds all of the class files, object data. 
-- Service: Holds the class management files.
+- Model: Holds all of the `Player.java`, `Battlefield.java`, `Coordinate.java`, `Inventory.java`, `Character.java` (and its subclasses), `Tile.java` (and its subclasses), `Item.java` (and its subclasses) object data. 
+- Service: Holds the `GameManager.java`, `MovementController.java`, `CombatController.java`, and `InventoryManager.java` files.
+- Exception: Holds the `InvalidMoveException.java` and `InvalidActionException.java` files.
 
 ## Building  
 
