@@ -1,0 +1,33 @@
+package model;
+
+public class Character {
+
+    private Coordinate position;
+    private final int movementRange;
+    private boolean eliminated;
+
+    public Character(int row, int col, int movementRange) {
+        this.position = new Coordinate(row, col);
+        this.movementRange = movementRange;
+    }
+
+    public Coordinate getPosition() {
+        return position;
+    }
+
+    public int getMovementRange() {
+        return movementRange;
+    }
+
+    public boolean isEliminated() {
+        return eliminated;
+    }
+
+    public void eliminate() {
+        eliminated = true;
+    }
+
+    public void move(Coordinate destination) {
+        position = destination;
+    }
+}

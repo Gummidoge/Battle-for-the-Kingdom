@@ -1,0 +1,151 @@
+import model.Character;
+import model.Coordinate;
+import model.Battlefield;
+import service.MovementController;
+import exception.InvalidMoveException;
+
+import java.util.List;
+
+public class MovementControllerTest {
+
+    private static final MovementController controller =
+        new MovementController();
+
+    private static final Battlefield battlefield =
+        new Battlefield();
+
+    private static int passed = 0;
+    private static int failed = 0;
+
+    private static void check(boolean condition, String name) {
+        if (condition) {
+            passed++;
+            System.out.println("PASS: " + name);
+        } else {
+            failed++;
+            System.out.println("FAIL: " + name);
+        }
+    }
+
+    private static void expectValid(
+            String name,
+            Character character,
+            int row,
+            int col,
+            List<Character> characters) {
+
+        try {
+            controller.moveCharacter(
+                character,
+                new Coordinate(row, col),
+                battlefield,
+                characters
+            );
+
+            check(
+                character.getPosition().getRow() == row &&
+                character.getPosition().getCol() == col,
+                name
+            );
+
+        } catch (InvalidMoveException e) {
+            check(false, name + ": " + e.getMessage());
+        }
+    }
+
+    private static void expectInvalid(
+            String name,
+            Character character,
+            int row,
+            int col,
+            List<Character> characters) {
+
+        Coordinate original = character.getPosition();
+
+        try {
+            controller.moveCharacter(
+                character,
+                new Coordinate(row, col),
+                battlefield,
+                characters
+            );
+
+            check(false, name);
+
+        } catch (InvalidMoveException e) {
+
+            check(
+                character.getPosition().getRow() ==
+                    original.getRow() &&
+                character.getPosition().getCol() ==
+                    original.getCol(),
+                name + " (position preserved)"
+            );
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Character unit = new Character(0, 0, 2);
+
+        expectValid("Valid horizontal move",
+            unit, 0, 2, List.of(unit));
+
+        expectValid("Valid vertical move",
+            unit, 2, 2, List.of(unit));
+
+        expectInvalid("Obstacle rejected",
+            unit, 2, 3, List.of(unit));
+
+        expectInvalid("Movement range exceeded",
+            unit, 7, 7, List.of(unit));
+
+        expectInvalid("Out-of-bounds destination",
+            unit, -1, 2, List.of(unit));
+
+        expectValid("Zero-distance movement",
+            unit, 2, 2, List.of(unit));
+
+        Character archer = new Character(2, 2, 3);
+
+        expectValid("Archer navigates around obstacle",
+            archer, 3, 4, List.of(archer));
+
+        Character blocked = new Character(0, 0, 2);
+        Character other = new Character(0, 1, 2);
+
+        expectInvalid("Occupied destination rejected",
+            blocked, 0, 1, List.of(blocked, other));
+
+        expectInvalid("Cannot pass through living character",
+            blocked, 0, 2, List.of(blocked, other));
+
+        other.eliminate();
+
+        expectValid("Eliminated character does not block path",
+            blocked, 0, 2, List.of(blocked, other));
+
+        Character dead = new Character(1, 1, 2);
+        dead.eliminate();
+
+        expectInvalid("Eliminated character cannot move",
+            dead, 1, 2, List.of(dead));
+
+        Character trapped = new Character(0, 0, 3);
+        Character blocker1 = new Character(0, 1, 2);
+        Character blocker2 = new Character(1, 0, 2);
+
+        expectInvalid("Surrounded character cannot move",
+            trapped, 1, 1,
+            List.of(trapped, blocker1, blocker2));
+
+        System.out.println("\nTests passed: " + passed);
+        System.out.println("Tests failed: " + failed);
+
+        if (failed > 0) {
+            System.exit(1);
+        }
+
+        System.out.println("All movement controller tests passed!");
+    }
+}
