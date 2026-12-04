@@ -10,25 +10,26 @@ public abstract class Character {
     private final int attackRange;
     private final int attackStrength;
     private Coordinate position;
-    private final Inventory inventory;
+    // private final Inventory inventory;
     private boolean isDefending;
 
 
+    // Constructor
     protected Character(String name, Player owner, int maximumHealth,
-                        int movementRange, int attackRange, int attackStrength,
-                        Coordinate position, Inventory inventory) {
+                        int movementRange, int attackRange,
+                        int attackStrength, Coordinate position) {
 
         this.name = name;
         this.owner = owner;
 
         this.maximumHealth = maximumHealth;
-        this.currentHealth = maximumHealth;
+        this.currentHealth = maximumHealth; // Start health at full
         this.movementRange = movementRange;
         this.attackRange = attackRange;
         this.attackStrength = attackStrength;
 
         this.position = position;
-        this.inventory = inventory;
+        // this.inventory = new Inventory(3);   // Initialize an inventory of 3 spaces
     }
 
 
@@ -66,9 +67,11 @@ public abstract class Character {
         return position;
     }
 
+    /*
     public Inventory getInventory() {
         return inventory;
     }
+    */
 
     // Return the char represeting the character on the grid
     public char getDisplayCharacter() {
@@ -100,11 +103,14 @@ public abstract class Character {
 
     // Have a character take a given amount of damage
     public void takeDamage(int damage) {
-        // Call calculateDamage to take defense/shield into account
-        int totalDamage = calculateDamage(damage);
+        // Guard against taking negative damage or damaging eliminated characters,
+        // combat controller should prevent this scenario, but just in case
+        if (damage < 0 || isEliminated()) {
+            return; // Return immediately
+        }
 
-        // Update character's health
-        currentHealth -= totalDamage;
+        // Call calculateDamage to take defense/shield into account, update health
+        currentHealth -= calculateDamage(damage);
 
         // If the character's health went into the negative, make it 0
         if (currentHealth < 0) {
@@ -117,21 +123,22 @@ public abstract class Character {
 
     // Reduce damage if character is defending or shielding
     protected int calculateDamage(int damage) {
-        int totalDamage = damage;
-
         // If defending, reduce incoming damage by 25% (round down)
         if (isDefending) {
-            totalDamage = (damage * 75) / 100;
+            return (damage * 75) / 100;
         }
 
-        return totalDamage;
+        // Otherwise, return full amount of damage
+        return damage;
     }
 
     // Heal a character a given amount of health
     public void heal(int healAmount) {
-        // Guard against healing an eliminated character
-        if (isEliminated()) {
-            return;
+        // Guard against healing a negative amount or healing an eliminated character.
+        // Combat controller should prevent this scenario with mage's healing ability, and
+        // inventory manager should prevent this scenario with using health potions, but just in case
+        if (healAmount < 0 || isEliminated()) {
+            return; // Immediately return
         }
 
         // Update current health
