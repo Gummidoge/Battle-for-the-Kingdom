@@ -10,9 +10,8 @@ public abstract class Character {
     private final int attackRange;
     private final int attackStrength;
     private Coordinate position;
-    // private final Inventory inventory;
     private boolean isDefending;
-
+    // private final Inventory inventory;
 
     // Constructor
     protected Character(String name, Player owner, int maximumHealth,
@@ -41,6 +40,10 @@ public abstract class Character {
 
     public Player getOwner() {
         return owner;
+    }
+
+    public int getOwnerNumber() {
+        return owner.getNumber();
     }
 
     public int getMaximumHealth() {
@@ -73,6 +76,10 @@ public abstract class Character {
     }
     */
 
+    public boolean isDefending() {
+        return isDefending;
+    }
+
     // Return the char represeting the character on the grid
     public char getDisplayCharacter() {
         // If the owner is player 1, return the upper case version
@@ -94,7 +101,7 @@ public abstract class Character {
 
 
 
-    // Other various functions for character abilities
+    // Other various functions for characters
 
     // Move a character's position to a given space
     public void move(Coordinate destination) {
@@ -152,7 +159,10 @@ public abstract class Character {
 
     // Set a character to defend
     public void defend() {
-        isDefending = true;
+        // Make sure isDefending is not already true
+        if (!isDefending) {
+            isDefending = true;
+        }
     }
 
     // Reset a character's defending state. This should be called when

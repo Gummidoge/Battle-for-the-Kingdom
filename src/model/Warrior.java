@@ -16,6 +16,16 @@ public class Warrior extends Character {
 		// getInventory().addItem(new HealthPotion());
 	}
 
+
+	// Getter
+
+	public boolean isShielded() {
+		return shieldActive;
+	}
+
+
+	// Other various functions for warriors
+
 	@Override
 	protected int calculateDamage(int damage) {
 		// If warrior's shield is active, reduce the damage using that factor, then return it
@@ -27,7 +37,16 @@ public class Warrior extends Character {
 		return super.calculateDamage(damage);
 	}
 
-	// Reset a warrior's shield along with their defensive state
+	// When a warrior defends, ensures shield is not active
+	@Override
+	public void defend() {
+    	if (!shieldActive) {
+        	super.defend();
+    	}
+	}
+
+	// Reset a warrior's defensive state, along with their shield. It should not be
+	// possible for both be active at once, but this function will help reset both.
 	@Override
 	public void resetDefense() {
 		super.resetDefense();
@@ -37,7 +56,9 @@ public class Warrior extends Character {
 	// Warrior's special ability: Shield
 	@Override
 	public void useSpecialAbility(Character target) {
-		// Activate shield
-    	shieldActive = true;
+		// Make sure the warrior is not defending and is not already shielded
+		if (!isDefending() && !shieldActive) {
+    		shieldActive = true;
+		}
 	}
 }
