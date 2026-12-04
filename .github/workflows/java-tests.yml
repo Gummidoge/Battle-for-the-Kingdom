@@ -1,0 +1,29 @@
+name: Java Automated Tests
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Run automated tests
+        run: bash scripts/run-tests.sh
+
+      - name: Run isolated movement controller tests
+        run: bash scripts/run-movement-tests.sh

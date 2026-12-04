@@ -1,0 +1,24 @@
+package model;
+
+public class Battlefield {
+
+    public boolean isWithinBounds(Coordinate position) {
+        return position.getRow() >= 0 &&
+               position.getRow() < 8 &&
+               position.getCol() >= 0 &&
+               position.getCol() < 8;
+    }
+
+    public boolean isTraversable(Coordinate position) {
+
+        if (!isWithinBounds(position)) {
+            return false;
+        }
+
+        int row = position.getRow();
+        int col = position.getCol();
+
+        return !(row == 2 && col == 3) &&
+               !(row == 4 && col == 4);
+    }
+}
