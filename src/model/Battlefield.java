@@ -1,5 +1,7 @@
 package model;
 
+import java.util.List;
+
 /*************************************************************************
  * Battlefield
  * Represents the playable board where units move and initiate battle.
@@ -149,13 +151,44 @@ public class Battlefield {
 	}
 
 
-	// W.I.P.- [Still needs Character data!]
-	// Print - Displays the current battlefield map [and unit placement] 
+	// Print - Displays the current battlefield map and unit placement
 	// to the console
-	public void printBattlefield() {
+	public void printBattlefield(List<Character> characters1, List<Character> characters2) {
 		for (int row = 0; row < rows; row++) {
 			for (int col = 0; col < cols; col++) {
-				System.out.print(grid[row][col].getDisplayCharacter() + " ");
+				boolean characterPresent = false;
+
+				// Iterate through the list of player 1's characters.
+                for (Character c1 : characters1) {
+                    Coordinate position = c1.getPosition();
+
+					// If any character's position matches this tile,
+					// print it and set characterPresent to true.
+                    if (position.getRow() == row && position.getCol() == col) {
+                        System.out.print(c1.getDisplayCharacter() + " ");
+                        characterPresent = true;
+                        break;  // Continue to next tile on the grid
+                    }
+				}
+
+				// Otherwise, iterate through the list of player 2's characters.
+                for (Character c2 : characters2) {
+                    Coordinate position = c2.getPosition();
+
+					// If any character's position matches this tile,
+					// print it and set characterPresent to true.
+                    if (position.getRow() == row && position.getCol() == col) {
+                        System.out.print(c2.getDisplayCharacter() + " ");
+                        characterPresent = true;
+                        break;  // Continue to next tile on the grid
+                    }
+				}
+
+				// Otherwise, if no character for either player 1 or 2 is present,
+				// print the battlefield tile as usual
+                if (!characterPresent) {
+					System.out.print(grid[row][col].getDisplayCharacter() + " ");
+				}
 			}
 			System.out.println();
 		}
