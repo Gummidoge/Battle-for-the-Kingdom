@@ -11,7 +11,7 @@ public abstract class Character {
     private final int attackStrength;
     private Coordinate position;
     private boolean isDefending;
-    // private final Inventory inventory;
+    private final Inventory inventory;
 
     // Constructor
     protected Character(String name, Player owner, int maximumHealth,
@@ -28,7 +28,7 @@ public abstract class Character {
         this.attackStrength = attackStrength;
 
         this.position = position;
-        // this.inventory = new Inventory(3);   // Initialize an inventory of 3 spaces
+        this.inventory = new Inventory(3); // Initialize an inventory of 3 spaces
     }
 
 
@@ -70,11 +70,9 @@ public abstract class Character {
         return position;
     }
 
-    /*
     public Inventory getInventory() {
         return inventory;
     }
-    */
 
     public boolean isDefending() {
         return isDefending;
