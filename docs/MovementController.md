@@ -82,9 +82,16 @@ movement consumption, and turn progression.
 
 Controller tests currently use isolated model fixtures.
 
-Integration with the actual Character, Coordinate,
-Battlefield, and exception classes must be verified
-before final delivery.
+Integration with the real Character, Coordinate,
+Battlefield, and exception classes has been verified
+through compilation and targeted movement tests.
+
+Run production integration tests:
+
+    ./scripts/run-real-movement-tests.sh
+
+Final integration with the GameManager turn system
+and complete game loop remains pending.
 
 The caller must provide all battlefield characters
 for accurate occupancy validation.

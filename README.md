@@ -20,7 +20,7 @@ The following is a generalized list of contributions from each student. It was v
 
 | Name | Primary Contributions |
 |---|---| 
-| Marina | |
+| Marina | MovementController, BFS pathfinding, custom exceptions, integration testing, automated testing scripts, GitHub Actions CI, and movement documentation |
 | Audrey | |
 | Swan | |
 | Kyle | |
