@@ -27,3 +27,9 @@ jobs:
 
       - name: Run isolated movement controller tests
         run: bash scripts/run-movement-tests.sh
+
+      - name: Run production movement integration tests
+        run: bash scripts/run-real-movement-tests.sh
+
+      - name: Run turn movement integration tests
+        run: bash scripts/run-turn-movement-tests.sh
