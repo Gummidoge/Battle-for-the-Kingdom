@@ -108,10 +108,15 @@ public class MovementController {
 
             (row, col) -> {
 
+                if (row < 0 || col < 0 ||
+                        row >= battlefield.getRows() ||
+                        col >= battlefield.getCols()) {
+                    return false;
+                }
+
                 Coordinate position = new Coordinate(row, col);
 
-                if (!battlefield.isWithinBounds(position) ||
-                        !battlefield.isTraversable(position)) {
+                if (!battlefield.isTraversable(position)) {
                     return false;
                 }
 
