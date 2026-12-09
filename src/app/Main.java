@@ -7,6 +7,7 @@ import model.ObstacleTile;
 import model.Player;
 import model.Character;
 import model.Warrior;
+import model.Archer;
 
 import java.util.Scanner;
 
@@ -86,6 +87,7 @@ public class Main {
                            + player2.getAliveCharacters().size());
         System.out.println();
 
+
         // *** End of Player and Character testing code ***
 
 
@@ -94,32 +96,36 @@ public class Main {
 
         // [Battlefield, Tile, and Coordinate tests. Feel free to erase.]
 
+        // Create and add an archer unit for each player
+        Archer archer1 = new Archer(player1);
+        Archer archer2 = new Archer(player2);
+        player1.addCharacter(archer1);
+        player2.addCharacter(archer2);
+
+        // Archer infographics
+        printFullCharacterInfo(archer1);
+        System.out.println();
+        printFullCharacterInfo(archer2);
+        System.out.println();
+
         // Initializing the battlefield and obstacle locations
         Battlefield board = new Battlefield(8, 8);
         board.setTile(new Coordinate(2, 3), new ObstacleTile());
         board.setTile(new Coordinate(4, 4), new ObstacleTile());
         board.printBattlefield(player1.getCharacters(), player2.getCharacters());
 
-        // Coordinates bounds check
-        System.out.println(board.isWithinBounds(new Coordinate(5, 5)));
-        System.out.println(board.isWithinBounds(new Coordinate(20, 5)));
+        // Archer damage received and healed
+        printBasicCharacterInfo(archer1);
+        archer1.takeDamage(50);
+        printBasicCharacterInfo(archer1);
+        archer1.heal(15);
+        printBasicCharacterInfo(archer1);
 
-        // Coordinates traversal check
-        System.out.println(board.isTraversable(new Coordinate(7,8)));
-        System.out.println(board.isTraversable(new Coordinate(3,3)));
-
-        // GetTile check
-        System.out.println(board.getTile(new Coordinate(3,3)).getDisplayCharacter());
-        System.out.println(board.getTile(new Coordinate(4,7)).getDisplayCharacter());
-    
-        // isAdjacent check
-        System.out.println(new Coordinate(0,0).isAdjacent(new Coordinate(1, 0)));
-        System.out.println(new Coordinate(2,3).isAdjacent(new Coordinate(2, 5)));
-  
-        // isEqual check
-        System.out.println(new Coordinate(6, 8).equals(new Coordinate(6, 8)));
-        System.out.println(new Coordinate(6, 8).equals(new Coordinate(9, 9)));
-
+        // Special ability cooldown check
+        System.out.println("Is Power Shot available? " + archer1.canUsePowerShot());
+        archer1.useSpecialAbility(archer2);
+        System.out.println("Is Power Shot avaliable? " + archer1.canUsePowerShot());
+        
         // End testing -----------------------------------------------------------
 
     
