@@ -66,7 +66,7 @@ public class Archer extends Character {
 				"Power Shot is still on cooldown for " + powerShotCooldown + " turn(s).");
 		}
 
-		target.takeDamage(30);
+		target.takeDamage(35);
 		powerShotCooldown = 3;
 	}
 	
