@@ -1,11 +1,11 @@
 README
-(updated 11/28/2026)
+(updated 12/10/2026)
 
 # Object-Oriented Programming Team Project | Battle for the Kingdom
 
 ## Project Overview
 
-Brief description of the program
+A two-player, turn-based strategy game using Java. Each player commands a Warrior, Archer, and Mage. Players alternate turns moving characters, attacking opponents, using special abilities, and managing inventory. The objective is to eliminate all opposing characters.
 
 ## Team Members  
 
@@ -20,12 +20,12 @@ The following is a generalized list of contributions from each student. It was v
 
 | Name | Primary Contributions |
 |---|---| 
-| Marina | |
-| Audrey | |
-| Swan | |
+| Marina | MovementController, BFS pathfinding, custom exceptions, integration testing, automated testing scripts, GitHub Actions CI, and movement |
+| Audrey | Character, Player, and Warrior classes; UML diagram and general documentation  |
+| Swan | Item, Health Potion, Inventory, and Inventory Manager classes |
 | Kyle | |
 | Francisco | |
-| Jason | |
+| Jason | Battlefield, Coordinate, Tile, and Archer classes; Readme documentation |
 
 
 ## Features  
@@ -42,15 +42,16 @@ Some of the more prominent classes used in the program are listed below.
 
 | Class | Responsibility |
 |---|---| 
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
+| Battlefield | Acts as the game board where the action takes place! Creates and manages the board, checks for unit traversability, if a unit or coordinate is out-of-bounds, and prints the board to the console. |
+| Tile (abstract) | The 2D board components that help build the battlefield. Includes obstacle tiles that hinder player units' movement as well as blocks ranged skills. |
+| Coordinate | Allows an easy way to input, search, and view locations throughout the battlefield by using matrix-style coordinate notation. Quite useful for unit movement and pathfinding.|
+| Player | Represents and manages each player and their characters in-game; 2 players is the default. Also checks for currently alive characters as well as if a loss condition has been triggered. |
+| Character (abstract) | Holds the general info for all types of unit archetypes; warrior, archer, and mage are the default units. Includes unit stats like name, player owner, health, attack strength, movement and attack range, current position, and inventory items-- all of which can be printed to the screen. Also incorporates methods for defending, healing, attacking, using unique special abilities, and whether the unit has been eliminated.
+| Warrior | A Character subclass. Warriors are frontline fighters that excel at melee combat. Their special ability, Shield, mitigates against and reduces incoming damage. |
+| Archer | A Character subclass. Archers are keen at using range to their advantage and can fire at a hostile target several tiles away. Their special ability, Power Shot, deals significant damage-- but at the cost of a lengthy cooldown period. |
+| Mage | A Character subclass. Mages tend to deal significant damage at melee range, although this is tempered by their low health pool. Its unique ability, Heal, does just that-- it restores health to either itself or a friendly unit within 2 tiles. Contains 2 healing charges by default.  |
+|  |  |
+|  |  |
 
 
 ## Packages
