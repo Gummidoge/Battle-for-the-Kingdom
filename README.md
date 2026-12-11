@@ -53,8 +53,10 @@ Some of the more prominent classes used in the program are listed below.
 | Inventory | Models and manages an inventory bag of up to 3 stored items for each character. It can add, remove, or search for items, as well as check bag capacity and whether or not a bag is full. |
 | Item (abstract) | Models a generic item object with a name and short description. |
 | Health Potion | A usable item that restores a unit's HP. Also checks that the heal amount does not exceed the targeted unit's max HP. |
-| Invalid Move / Invalid Action Exception | Exceptions thrown when character units attempt illegal game moves or actions. Examples include attacking an allied unit, attempting to use an unavailable special skill, moving outside the battlefield, transferring an item to a full inventory, or using a recovery potion when a unit is already at max health.
-|  |  |
+| Invalid Move / Invalid Action Exception | Exceptions thrown when character units attempt illegal game moves or actions. Examples include attacking an allied unit, attempting to use an unavailable special skill, moving outside the battlefield, transferring an item to a full inventory, or using a recovery potion when a unit is already at max health. |
+| Inventory Manager | Facilitates item transfers between characters and processes character item use. |
+| Movement Controller | Manages and governs character movement. For example, checks that a unit destination is valid and that the unit has the required movement range to reach it.  |
+| Pathfinder | Searches for and confirms that a valid movement path exists for a unit.  |
 |  |  |
 
 
