@@ -49,7 +49,11 @@ Some of the more prominent classes used in the program are listed below.
 | Character (abstract) | Holds the general info for all types of unit archetypes; warrior, archer, and mage are the default units. Includes unit stats like name, player owner, health, attack strength, movement and attack range, current position, and inventory items-- all of which can be printed to the screen. Also incorporates methods for defending, healing, attacking, using unique special abilities, and whether the unit has been eliminated.
 | Warrior | A Character subclass. Warriors are frontline fighters that excel at melee combat. Their special ability, Shield, mitigates against and reduces incoming damage. |
 | Archer | A Character subclass. Archers are keen at using range to their advantage and can fire at a hostile target several tiles away. Their special ability, Power Shot, deals significant damage-- but at the cost of a lengthy cooldown period. |
-| Mage | A Character subclass. Mages tend to deal significant damage at melee range, although this is tempered by their low health pool. Its unique ability, Heal, does just that-- it restores health to either itself or a friendly unit within 2 tiles. Contains 2 healing charges by default.  |
+| Mage | A Character subclass. Mages tend to inflict massive damage at melee range, although this is tempered by their low health pool. Its unique ability, Heal, does just that-- it restores health to either itself or a friendly unit within 2 tiles. Contains 2 healing charges by default.  |
+| Inventory | Models and manages an inventory bag of up to 3 stored items for each character. It can add, remove, or search for items, as well as check bag capacity and whether or not a bag is full. |
+| Item (abstract) | Models a generic item object with a name and short description. |
+| Health Potion | A usable item that restores a unit's HP. Also checks that the heal amount does not exceed the targeted unit's max HP. |
+| Invalid Move / Invalid Action Exception | Exceptions thrown when character units attempt illegal game moves or actions. Examples include attacking an allied unit, attempting to use an unavailable special skill, moving outside the battlefield, transferring an item to a full inventory, or using a recovery potion when a unit is already at max health.
 |  |  |
 |  |  |
 
