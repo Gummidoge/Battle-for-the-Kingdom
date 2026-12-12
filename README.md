@@ -100,9 +100,9 @@ The program is run through a console menu user-interface; the following are opti
 
 Some miscellaneous notes:
 
-- 
-- 
-- 
+- The rough draft UML diagram has been a huge boon with regards to organizing all of our thoughts in brainstorming discussions. The importance of the diagram seems to magnify as the complexity of a project increases; it allows us to take on bite-sized chunks of the program without feeling overwhelmed and gives us a general understanding of how all the classes (and their parameters) interconnect and fit together.
+- Likewise with the organization of our file packages-- keeping related classes together in a coordinated and common grouping helps with code readability and re-usability.
+- Splitting classes and breaking them down into their own distinct functionalities helps with modularization of the program (i.e. avoiding the god class). For example, when working on the Archer class, it's not necessary to write the pathfinding, line-of-sight, or range checks for their movement and attack skills; the relevant pathfinding and movement controller classes can assist with that instead. This is something that I (Jason) needs to work on!
 
 ## Known Limitations  
 
