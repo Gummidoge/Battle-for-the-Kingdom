@@ -1,5 +1,5 @@
 README
-(updated 12/10/2026)
+(updated 12/11/2026)
 
 # Object-Oriented Programming Team Project | Battle for the Kingdom
 
@@ -32,13 +32,17 @@ The following is a generalized list of contributions from each student. It was v
 
 Here is a list of some notable features:
 
-- 
-- 
-- 
+- If you are familiar with the core concepts of the Fire Emblem games, then you might feel right at home! 
+- Numerous exception checks for unit movement, battle, invalid commands, and more
+- Customizable board layout and size
+- Info and stats on each character can be printed to the screen on demand
+- Detailed algorithms for unit movement as well as testing scripts to ensure correctness
+- Modular support for ease of implementing new items, character types, and tile types
+
 
 ## Class Design  
 
-Some of the more prominent classes used in the program are listed below. 
+Some of the more prominent classes used in the program are listed below:  
 
 | Class | Responsibility |
 |---|---| 
@@ -57,17 +61,21 @@ Some of the more prominent classes used in the program are listed below.
 | Inventory Manager | Facilitates item transfers between characters and processes character item use. |
 | Movement Controller | Manages and governs character movement. For example, checks that a unit destination is valid and that the unit has the required movement range to reach it.  |
 | Pathfinder | Searches for and confirms that a valid movement path exists for a unit.  |
-|  |  |
+| Combat Controller | Manages unit combat and special ability use. Checks for valid attack ranges and possible line-of-sight blocking. |
 
 
 ## Packages
 
-Our package layout closely follows what was recommended by our previous project's guide. 
+Our package layout closely follows the layout recommended for our first project (and further refined from our second project).
 
-- App: Includes the `Main.java` file
-- Model: Holds all of the `Player.java`, `Battlefield.java`, `Coordinate.java`, `Inventory.java`, `Character.java` (and its subclasses), `Tile.java` (and its subclasses), `Item.java` (and its subclasses) object data. 
-- Service: Holds the `GameManager.java`, `MovementController.java`, `CombatController.java`, and `InventoryManager.java` files.
-- Exception: Holds the `InvalidMoveException.java` and `InvalidActionException.java` files.
+| Package | Files |
+|---|---| 
+| App | `Main.java` |
+| Docs | `MovementController.md`, `UML.pdf` |
+| Model | `Player.java`, `Battlefield.java`, `Coordinate.java`, `Inventory.java`, `Character.java` (and its subclasses), `Tile.java` (and its subclasses), `Item.java` (and its subclasses) |
+| Service | `GameManager.java`, `MovementController.java`, `CombatController.java`, `InventoryManager.java` |
+| Exception | `InvalidMoveException.java`, `InvalidActionException.java` |
+| Tests | `ExceptionTest.java`, `PathifinderTest.java` |
 
 ## Building  
 
