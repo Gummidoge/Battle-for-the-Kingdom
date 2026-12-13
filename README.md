@@ -1,5 +1,5 @@
 README
-(updated 12/11/2026)
+(updated 12/12/2026)
 
 # Object-Oriented Programming Team Project | Battle for the Kingdom
 
@@ -82,7 +82,7 @@ Our package layout closely follows the layout recommended for our first project 
 This specific project was built entirely in VS Code using that program's recommended Java extensions and add-ons, including a JDK. Note that an in-program pdf viewer is required to observe the project's UML diagram.  
 
 
-## Running  
+## Running (W.I.P.)
 
 The program is run through a console menu user-interface; the following are options the user can select when presented with the main menu. Note that some of these options will prompt for additional information from the user.
 
@@ -106,14 +106,12 @@ Some miscellaneous notes:
 
 ## Known Limitations  
 
-- 
-- 
-- 
+- Project has yet to be completed, but so far no issues encountered for the moment.
 
 Thanks for reading!  
 
 
-# Bonus Space for Brainstorm Notes
+# Bonus: Original Brainstorm Notes
 
 Nothing here is final and is open to revisions; suggestions welcome!  
 
