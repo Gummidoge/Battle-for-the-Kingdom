@@ -2,6 +2,15 @@ package model;
 
 public class Battlefield {
 
+
+    public int getRows() {
+        return 8;
+    }
+
+    public int getCols() {
+        return 8;
+    }
+
     public boolean isWithinBounds(Coordinate position) {
         return position.getRow() >= 0 &&
                position.getRow() < 8 &&
