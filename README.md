@@ -1,11 +1,11 @@
 README
-(updated 11/28/2026)
+(updated 12/12/2026)
 
 # Object-Oriented Programming Team Project | Battle for the Kingdom
 
 ## Project Overview
 
-Brief description of the program
+A two-player, turn-based strategy game using Java. Each player commands a Warrior, Archer, and Mage. Players alternate turns moving characters, attacking opponents, using special abilities, and managing inventory. The objective is to eliminate all opposing characters.
 
 ## Team Members  
 
@@ -20,54 +20,69 @@ The following is a generalized list of contributions from each student. It was v
 
 | Name | Primary Contributions |
 |---|---| 
-| Marina | MovementController, BFS pathfinding, custom exceptions, integration testing, automated testing scripts, GitHub Actions CI, and movement documentation |
-| Audrey | |
-| Swan | |
+| Marina | MovementController, BFS pathfinding, custom exceptions, integration testing, automated testing scripts, GitHub Actions CI, and movement |
+| Audrey | Character, Player, and Warrior classes; UML diagram and general documentation  |
+| Swan | Item, Health Potion, Inventory, and Inventory Manager classes |
 | Kyle | |
 | Francisco | |
-| Jason | |
+| Jason | Battlefield, Coordinate, Tile, and Archer classes; Readme documentation |
 
 
 ## Features  
 
 Here is a list of some notable features:
 
-- 
-- 
-- 
+- If you are familiar with the core concepts of the Fire Emblem games, then you might feel right at home! 
+- Numerous exception checks for unit movement, battle, invalid commands, and more
+- Customizable board layout and size
+- Info and stats on each character can be printed to the screen on demand
+- Detailed algorithms for unit movement as well as testing scripts to ensure correctness
+- Modular support for ease of implementing new items, character types, and tile types
+
 
 ## Class Design  
 
-Some of the more prominent classes used in the program are listed below. 
+Some of the more prominent classes used in the program are listed below:  
 
 | Class | Responsibility |
 |---|---| 
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
-| | |
+| Battlefield | Acts as the game board where the action takes place! Creates and manages the board, checks for unit traversability, if a unit or coordinate is out-of-bounds, and prints the board to the console. |
+| Tile (abstract) | The 2D board components that help build the battlefield. Includes obstacle tiles that hinder player units' movement as well as blocks ranged skills. |
+| Coordinate | Allows an easy way to input, search, and view locations throughout the battlefield by using matrix-style coordinate notation. Quite useful for unit movement and pathfinding.|
+| Player | Represents and manages each player and their characters in-game; 2 players is the default. Also checks for currently alive characters as well as if a loss condition has been triggered. |
+| Character (abstract) | Holds the general info for all types of unit archetypes; warrior, archer, and mage are the default units. Includes unit stats like name, player owner, health, attack strength, movement and attack range, current position, and inventory items-- all of which can be printed to the screen. Also incorporates methods for defending, healing, attacking, using unique special abilities, and whether the unit has been eliminated.
+| Warrior | A Character subclass. Warriors are frontline fighters that excel at melee combat. Their special ability, Shield, mitigates against and reduces incoming damage. |
+| Archer | A Character subclass. Archers are keen at using range to their advantage and can fire at a hostile target several tiles away. Their special ability, Power Shot, deals significant damage-- but at the cost of a lengthy cooldown period. |
+| Mage | A Character subclass. Mages tend to inflict massive damage at melee range, although this is tempered by their low health pool. Its unique ability, Heal, does just that-- it restores health to either itself or a friendly unit within 2 tiles. Contains 2 healing charges by default.  |
+| Inventory | Models and manages an inventory bag of up to 3 stored items for each character. It can add, remove, or search for items, as well as check bag capacity and whether or not a bag is full. |
+| Item (abstract) | Models a generic item object with a name and short description. |
+| Health Potion | A usable item that restores a unit's HP. Also checks that the heal amount does not exceed the targeted unit's max HP. |
+| Invalid Move / Invalid Action Exception | Exceptions thrown when character units attempt illegal game moves or actions. Examples include attacking an allied unit, attempting to use an unavailable special skill, moving outside the battlefield, transferring an item to a full inventory, or using a recovery potion when a unit is already at max health. |
+| Inventory Manager | Facilitates item transfers between characters and processes character item use. |
+| Movement Controller | Manages and governs character movement. For example, checks that a unit destination is valid and that the unit has the required movement range to reach it.  |
+| Pathfinder | Searches for and confirms that a valid movement path exists for a unit.  |
+| Combat Controller | Manages unit combat and special ability use. Checks for valid attack ranges and possible line-of-sight blocking. |
 
 
 ## Packages
 
-Our package layout closely follows what was recommended by our previous project's guide. 
+Our package layout closely follows the layout recommended for our first project (and further refined from our second project).
 
-- App: Includes the `Main.java` file
-- Model: Holds all of the `Player.java`, `Battlefield.java`, `Coordinate.java`, `Inventory.java`, `Character.java` (and its subclasses), `Tile.java` (and its subclasses), `Item.java` (and its subclasses) object data. 
-- Service: Holds the `GameManager.java`, `MovementController.java`, `CombatController.java`, and `InventoryManager.java` files.
-- Exception: Holds the `InvalidMoveException.java` and `InvalidActionException.java` files.
+| Package | Files |
+|---|---| 
+| App | `Main.java` |
+| Docs | `MovementController.md`, `UML.pdf` |
+| Model | `Player.java`, `Battlefield.java`, `Coordinate.java`, `Inventory.java`, `Character.java` (and its subclasses), `Tile.java` (and its subclasses), `Item.java` (and its subclasses) |
+| Service | `GameManager.java`, `MovementController.java`, `CombatController.java`, `InventoryManager.java` |
+| Exception | `InvalidMoveException.java`, `InvalidActionException.java` |
+| Tests | `ExceptionTest.java`, `PathifinderTest.java` |
 
 ## Building  
 
 This specific project was built entirely in VS Code using that program's recommended Java extensions and add-ons, including a JDK. Note that an in-program pdf viewer is required to observe the project's UML diagram.  
 
 
-## Running  
+## Running (W.I.P.)
 
 The program is run through a console menu user-interface; the following are options the user can select when presented with the main menu. Note that some of these options will prompt for additional information from the user.
 
@@ -85,20 +100,18 @@ The program is run through a console menu user-interface; the following are opti
 
 Some miscellaneous notes:
 
-- 
-- 
-- 
+- The rough draft UML diagram has been a huge boon with regards to organizing all of our thoughts in brainstorming discussions. The importance of the diagram seems to magnify as the complexity of a project increases; it allows us to take on bite-sized chunks of the program without feeling overwhelmed and gives us a general understanding of how all the classes (and their parameters) interconnect and fit together.
+- Likewise with the organization of our file packages-- keeping related classes together in a coordinated and common grouping helps with code readability and re-usability.
+- Splitting classes and breaking them down into their own distinct functionalities helps with modularization of the program (i.e. avoiding the god class). For example, when working on the Archer class, it's not necessary to write the pathfinding, line-of-sight, or range checks for their movement and attack skills; the relevant pathfinding and movement controller classes can assist with that instead. This is something that I (Jason) needs to work on!
 
 ## Known Limitations  
 
-- 
-- 
-- 
+- Project has yet to be completed, but so far no issues encountered for the moment.
 
 Thanks for reading!  
 
 
-# Bonus Space for Brainstorm Notes
+# Bonus: Original Brainstorm Notes
 
 Nothing here is final and is open to revisions; suggestions welcome!  
 
