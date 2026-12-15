@@ -19,7 +19,7 @@ public class GameManager {
     private final List<Character> characters;
     private final Battlefield battlefield;
     private final MovementController movementController;
-    // private final CombatController combatController;
+    private final CombatController combatController;
     private final InventoryManager inventoryManager;
 
     private int currentPlayerIndex;
@@ -66,7 +66,7 @@ public class GameManager {
 
         // Initialize the controller and management objects
         this.movementController = new MovementController();
-        // this.combatController = new CombatController();
+        this.combatController = new CombatController();
         this.inventoryManager = new InventoryManager();
 
         // Initialize the rest of the members
@@ -130,7 +130,8 @@ public class GameManager {
         }
 
         // Make sure the selected character belongs to this player
-        if (selectedCharacter.getOwner() != getCurrentPlayer()) {
+        if (selectedCharacter.getOwner() != getCurrentPlayer() ||
+                !getCurrentPlayer().getCharacters().contains(selectedCharacter)) {
             return false;
         }
         
@@ -154,42 +155,28 @@ public class GameManager {
         hasMoved = true;
     }
 
-    /*
-    // Use the active character's normal attack on another given character
+    // Attack with the selected character; a failed attack never consumes the action.
     public void attack(Character target) throws InvalidActionException {
         checkActionExceptions();
-
-        // Make sure a target has been selected
-        if (target == null) {
-            throw new InvalidActionException("No target has been selected.");
-        }
-
-        // Use the active character to attack the target, will throw an exception if this fails
         combatController.attack(activeCharacter, target, battlefield, characters);
-
-        // If the attack succeeds, character has acted
         hasActed = true;
-
-        // Check if the game has been won
         checkVictory();
     }
-    */
 
-    /*
-    // Use the active character's special ability on another given character
+    // Dispatch special abilities through CombatController, not directly through models.
     public void useSpecialAbility(Character target) throws InvalidActionException {
         checkActionExceptions();
-
-        // Use the active character's special ability on the target, will throw an exception if this fails
-        combatController.useSpecialAbility(activeCharacter, target, battlefield, characters);
-
-        // If the ability succeeds, character has acted
+        if (activeCharacter instanceof Archer) {
+            combatController.powerShot((Archer) activeCharacter, target, battlefield, characters);
+        } else if (activeCharacter instanceof model.Warrior) {
+            combatController.shield((model.Warrior) activeCharacter);
+        } else {
+            // Mage integration belongs here once the Mage implementation is merged.
+            throw new InvalidActionException("Special ability is not yet supported for this character.");
+        }
         hasActed = true;
-
-        // Check if the game has been won
         checkVictory();
     }
-    */
 
     public void useItem(Item item) throws InvalidActionException {
         checkActionExceptions();
@@ -221,7 +208,7 @@ public class GameManager {
         checkActionExceptions();
 
         // Set the defense of the active character, will throw an exception is this fails
-        activeCharacter.defend();
+        combatController.defend(activeCharacter);
 
         // If the defense succeeds, character has acted
         hasActed = true;
@@ -234,11 +221,6 @@ public class GameManager {
 
     // End the current turn
     public void endTurn() {
-        // If the active character is an archer, update their cooldown
-        if (activeCharacter instanceof Archer) {
-            ((Archer) activeCharacter).updatePowerShotCooldown();
-        }
-
         // Check for victory
         checkVictory();
 
@@ -249,6 +231,14 @@ public class GameManager {
 
         // Switch players
         currentPlayerIndex = (currentPlayerIndex + 1) % 2;
+
+        // Cooldowns advance when their owner's NEXT turn begins, not on the
+        // turn an ability was used. Tick all owned Archers, even if not selected.
+        for (Character character : getCurrentPlayer().getCharacters()) {
+            if (character instanceof Archer) {
+                ((Archer) character).updatePowerShotCooldown();
+            }
+        }
 
         // Update turn status
         activeCharacter = null;
