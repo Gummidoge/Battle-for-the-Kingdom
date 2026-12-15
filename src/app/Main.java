@@ -3,11 +3,17 @@ package app;
 import model.Battlefield;
 import model.Coordinate;
 import model.ObstacleTile;
-
 import model.Player;
 import model.Character;
 import model.Warrior;
 import model.Archer;
+import model.Inventory;
+import model.Item;
+
+import service.GameManager;
+
+import exception.InvalidMoveException;
+import exception.InvalidActionException;
 
 import java.util.Scanner;
 
@@ -16,118 +22,37 @@ public class Main {
         Scanner input = new Scanner(System.in);
 
 
-        // *** Player and Character testing code ***
-
-        // Create player 1 and player 2, give them both a warrior unit
+        // Create player 1 and player 2
         Player player1 = new Player(1);
         Player player2 = new Player(2);
 
+        // Initalize their characters
         Warrior warrior1 = new Warrior(player1);
         Warrior warrior2 = new Warrior(player2);
-
-        player1.addCharacter(warrior1);
-        player2.addCharacter(warrior2);
-
-        // Print initial information for both warriors
-        printFullCharacterInfo(warrior1);
-        System.out.println();
-        printFullCharacterInfo(warrior2);
-        System.out.println();
-
-        // Test dealing 25 damage to warrior 1
-        warrior1.takeDamage(25);
-        printBasicCharacterInfo(warrior1);
-        System.out.println();
-
-        // Test healing 5 hp to warrior 1
-        warrior1.heal(5);
-        printBasicCharacterInfo(warrior1);
-        System.out.println();
-
-        // Test healing 30 hp to warrior 1
-        warrior1.heal(30);  // Exceeds warrior1's maximum health
-        printBasicCharacterInfo(warrior1);
-        System.out.println();
-
-        // Try dealing 25 damage to warrior 1 while defending
-        warrior1.defend();
-        System.out.println("Defending: " + warrior1.isDefending());
-
-        warrior1.takeDamage(25);
-        printBasicCharacterInfo(warrior1);
-
-        System.out.println("Defending: " + warrior1.isDefending());
-        System.out.println();
-
-        // Try dealing 25 damage to warrior 1 while shielded
-        warrior1.useSpecialAbility(null);
-        System.out.println("Shield active: " + warrior1.isShielded());
-
-        warrior1.takeDamage(25);
-        printBasicCharacterInfo(warrior1);
-
-        System.out.println("Shield active: " + warrior1.isShielded());
-        System.out.println();
-
-        // Try eliminating a character
-        warrior1.takeDamage(100);   // Exceeds warrior1's current health
-        printFullCharacterInfo(warrior1);
-
-        System.out.println("Eliminated: " + warrior1.isEliminated());
-        System.out.println();
-
-        // Check player status
-        System.out.println("Player 1 has lost: " + player1.hasLost());
-        System.out.println("Player 2 has lost: " + player2.hasLost());
-
-        System.out.println("Player 1 alive characters: "
-                           + player1.getAliveCharacters().size());
-
-        System.out.println("Player 2 alive characters: "
-                           + player2.getAliveCharacters().size());
-        System.out.println();
-
-
-        // *** End of Player and Character testing code ***
-
-
-
-        /*  *  *  *             Jason's Testing Grounds                 *  *  *  */
-
-        // [Battlefield, Tile, and Coordinate tests. Feel free to erase.]
-
-        // Create and add an archer unit for each player
         Archer archer1 = new Archer(player1);
         Archer archer2 = new Archer(player2);
+        // Mage mage1 = new Mage(player1);
+        // Mage mage2 = new Mage(player2);
+
+        // Give each player their characters
+        player1.addCharacter(warrior1);
+        player2.addCharacter(warrior2);
         player1.addCharacter(archer1);
         player2.addCharacter(archer2);
+        // player1.addCharacter(mage1);
+        // player2.addCharacter(mage2);
 
-        // Archer infographics
-        printFullCharacterInfo(archer1);
-        System.out.println();
-        printFullCharacterInfo(archer2);
-        System.out.println();
+        // Initialize the battlefield and obstacle locations
+        Battlefield battlefield = new Battlefield(8, 8);
+        battlefield.setTile(new Coordinate(2, 3), new ObstacleTile());
+        battlefield.setTile(new Coordinate(4, 4), new ObstacleTile());
 
-        // Initializing the battlefield and obstacle locations
-        Battlefield board = new Battlefield(8, 8);
-        board.setTile(new Coordinate(2, 3), new ObstacleTile());
-        board.setTile(new Coordinate(4, 4), new ObstacleTile());
-        board.printBattlefield(player1.getCharacters(), player2.getCharacters());
+        // Initialize the game management system
+        GameManager gameManager = new GameManager(player1, player2, battlefield);
 
-        // Archer damage received and healed
-        printBasicCharacterInfo(archer1);
-        archer1.takeDamage(50);
-        printBasicCharacterInfo(archer1);
-        archer1.heal(15);
-        printBasicCharacterInfo(archer1);
 
-        // Special ability cooldown check
-        System.out.println("Is Power Shot available? " + archer1.canUsePowerShot());
-        archer1.useSpecialAbility(archer2);
-        System.out.println("Is Power Shot avaliable? " + archer1.canUsePowerShot());
+
         
-        // End testing -----------------------------------------------------------
-
     
     } // end main
 
@@ -169,7 +94,6 @@ public class Main {
     }
 
     // printCharacterInventory - Print a character's inventory
-    /*
     public static void printCharacterInventory(Character character) {
         Inventory inventory = character.getInventory();
 
@@ -187,7 +111,6 @@ public class Main {
             }
         }
     }
-    */
 
     // printFullCharacterInfo - Print a character's full information
     public static void printFullCharacterInfo(Character character) {
@@ -199,12 +122,26 @@ public class Main {
         Coordinate currPos = character.getPosition();
         System.out.println("Position: " + currPos.getRow() + "," + currPos.getCol());
         System.out.println("Currently defending: " + character.isDefending());
-        // printCharacterInventory(character);
+        printCharacterInventory(character);
 
         // If the character is a Warrior, print if they are shielded
         if (character instanceof Warrior) {
             Warrior warrior = (Warrior) character;
             System.out.println("Shield active: " + warrior.isShielded());
+        }
+
+        // If the character is an archer, print if power shot is cooling down
+        if (character instanceof Archer) {
+            Archer archer = (Archer) character;
+            System.out.print("Power shot status: ");
+
+            // If the cooldown is 0, power shot available
+            if (archer.canUsePowerShot()) {
+                System.out.println("Available");
+            }
+            else {  // Otherwise, print cooldown amount
+                System.out.println(archer.getPowerShotCooldown() + " turns remaining");
+            }
         }
     }
 }

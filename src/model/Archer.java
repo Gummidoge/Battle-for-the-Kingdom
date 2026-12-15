@@ -31,6 +31,9 @@ public class Archer extends Character {
 		
 		// Power Shot initially ready to go! 
 		powerShotCooldown = 0;
+
+		// Give the newly created archer one health potion
+		getInventory().addItem(new HealthPotion());
 	}
 
 

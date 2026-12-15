@@ -1,5 +1,7 @@
 package model;
 
+import exception.InvalidActionException;
+
 public class Warrior extends Character {
 
 	private boolean shieldActive;
@@ -13,7 +15,7 @@ public class Warrior extends Character {
             	: new Coordinate(7, 5));	// Else it belongs to player 2, so place it at 7,5
         
 		// Give the newly created warrior one health potion
-		// getInventory().addItem(new HealthPotion());
+		getInventory().addItem(new HealthPotion());
 	}
 
 
@@ -39,7 +41,7 @@ public class Warrior extends Character {
 
 	// When a warrior defends, ensures shield is not active
 	@Override
-	public void defend() {
+	public void defend() throws InvalidActionException {
     	if (!shieldActive) {
         	super.defend();
     	}

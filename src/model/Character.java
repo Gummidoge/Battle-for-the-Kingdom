@@ -1,5 +1,7 @@
 package model;
 
+import exception.InvalidActionException;
+
 public abstract class Character {
 
     private final String name;
@@ -156,11 +158,14 @@ public abstract class Character {
     }
 
     // Set a character to defend
-    public void defend() {
-        // Make sure isDefending is not already true
-        if (!isDefending) {
-            isDefending = true;
+    public void defend() throws InvalidActionException {
+        // If isDefending is already true, throw exception
+        if (isDefending) {
+            throw new InvalidActionException("Character is already defending.");
         }
+
+        // Otherwise, set isDefending to true
+        isDefending = true;
     }
 
     // Reset a character's defending state. This should be called when
