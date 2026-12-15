@@ -33,3 +33,6 @@ jobs:
 
       - name: Run turn movement integration tests
         run: bash scripts/run-turn-movement-tests.sh
+
+      - name: Run combat controller tests
+        run: bash scripts/run-combat-tests.sh
