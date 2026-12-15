@@ -36,3 +36,6 @@ jobs:
 
       - name: Run combat controller tests
         run: bash scripts/run-combat-tests.sh
+
+      - name: Run GameManager integration tests
+        run: bash scripts/run-game-manager-tests.sh
