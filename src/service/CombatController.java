@@ -118,7 +118,7 @@ public class CombatController {
         }
     }
 
-    private void validateHeal(Character attacker, Character target,
+    private void validateHeal((Mage mage, Character target,
                                 Battlefield battlefield, List<Character> characters)
             throws InvalidActionException {
         if (attacker == null || target == null || battlefield == null || characters == null) {
