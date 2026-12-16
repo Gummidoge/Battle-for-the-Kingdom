@@ -3,6 +3,7 @@ package service;
 import model.Player;
 import model.Character;
 import model.Archer;
+import model.Mage;
 import model.Battlefield;
 import model.Coordinate;
 import model.Item;
@@ -170,9 +171,10 @@ public class GameManager {
             combatController.powerShot((Archer) activeCharacter, target, battlefield, characters);
         } else if (activeCharacter instanceof model.Warrior) {
             combatController.shield((model.Warrior) activeCharacter);
+        } else if (activeCharacter instanceof Mage) {
+            combatController.heal((Mage) activeCharacter, target, battlefield, characters);
         } else {
-            // Mage integration belongs here once the Mage implementation is merged.
-            throw new InvalidActionException("Special ability is not yet supported for this character.");
+            throw new InvalidActionException("Special ability is not supported for this character.");
         }
         hasActed = true;
         checkVictory();

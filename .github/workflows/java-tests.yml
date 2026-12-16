@@ -39,3 +39,5 @@ jobs:
 
       - name: Run GameManager integration tests
         run: bash scripts/run-game-manager-tests.sh
+      - name: Run Mage healing integration tests
+        run: bash scripts/run-mage-tests.sh
