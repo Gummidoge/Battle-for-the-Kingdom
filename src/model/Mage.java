@@ -1,9 +1,11 @@
 package model;
 
 /*************************************************************************
- * Archer
- * Character unit that is able to attack vertically or horizontally from 
- * range. Its special skill, Power Shot, has a 3 turn cooldown after use.
+ * Mage
+ * Character unit that is able to deal large amounts of damage, but is 
+ * lacking in movement range and health
+ * Its special skill, Heal, can recover 20 health of any ally unit, but it 
+ * only has two charges.
  * 
  * 	HP: 			60
  *  Movement: 		2
