@@ -65,13 +65,14 @@ Some of the more prominent classes used in the program are listed below:
 | Turn Movement Coordinator | Responsible for pairing and coordinating movement validation to the current game turn; works in sync with Game Manager.  |
 
 ### Test Classes  
-These classes assist with the overall integrity of the program by confirming that different segments of the program (i.e. movement, custom exceptions, combat) work as expected.
+These help assist with the overall integrity of the program by confirming that different segments of the program (i.e. movement, custom exceptions, combat) work as expected.
 
 | Test Class | Function |
 |---|---| 
 | Combat Controller Test | Validates various scenarios which may be experienced during combat, such as diagonal or out-of-range melee attacks, obstacles blocking a unit's attack, or combining several special skills that shouldn't overwrite each other (like Defend + Warrior's Shield). |
 | Exception Test | Validates that the custom exceptions are working with unit movement and actions. |
 | Game Manager Integration Test | Tests for movement/action ownership, combat, defenses, and cooldowns. |
+| Mage Healing Integration Test | Validates the Mage unit's healing parameters such as choosing a valid target, not consuming the unit's action on a failed heal, capping healing amount, etc. |
 | Pathfinder Test | Validates that unit movement and pathing is working as expected. |
 | Real Movement Integration Test | Checks that obstacles and edge movement work as expected. |
 | Turn Movement Test | Confirms that a player unit's movement is correctly calculated and the move-to destination location is valid. |
