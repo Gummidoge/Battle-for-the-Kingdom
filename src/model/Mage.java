@@ -71,5 +71,5 @@ public class Mage extends Character {
 
 	// Getter
 	public int gethealCharge() {
-		return healChargen;
+		return healCharge;
 	}
