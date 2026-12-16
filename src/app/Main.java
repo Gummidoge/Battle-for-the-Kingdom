@@ -51,6 +51,9 @@ public class Main {
         // Initialize the game management system
         GameManager gameManager = new GameManager(player1, player2, battlefield);
 
+        // Run the playable two-player text interface.
+        new ConsoleGame(input, gameManager).run();
+
 
 
         

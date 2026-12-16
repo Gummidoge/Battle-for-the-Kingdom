@@ -4,6 +4,7 @@ import exception.InvalidActionException;
 import model.Character;
 import model.Inventory;
 import model.Item;
+import model.Usable;
 
 public class InventoryManager {
 
@@ -18,7 +19,8 @@ public class InventoryManager {
         }
 
         // Remove the item only when it takes effect
-        if (!item.use(character)) {
+        Usable usable = item; // Use the interface contract for item effects.
+        if (!usable.use(character)) {
             throw new InvalidActionException(item.getName() + " cannot be used right now.");
         }
 
