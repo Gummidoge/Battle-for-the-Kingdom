@@ -6,6 +6,7 @@ import model.Battlefield;
 import model.Character;
 import model.Coordinate;
 import model.Warrior;
+import model.Mage;
 import java.util.List;
 
 /**
@@ -32,6 +33,16 @@ public class CombatController {
         }
         // Archer applies 35 damage and starts its own cooldown.
         archer.useSpecialAbility(target);
+    }
+
+    public void heal(Mage mage, Character target,
+                       Battlefield battlefield, List<Character> characters)
+            throws InvalidActionException {
+        validateHeal(mage, target, battlefield, characters);
+        if (!mage.canUseHeal()) {
+            throw new InvalidActionException("No heals left.");
+        }
+        mage.useSpecialAbility(target);
     }
 
     /** Uses the ordinary Defend action. */
@@ -104,6 +115,38 @@ public class CombatController {
                     throw new InvalidActionException("Another character blocks the attack.");
                 }
             }
+        }
+    }
+
+    private void validateHeal(Mage mage, Character target,
+                                Battlefield battlefield, List<Character> characters)
+            throws InvalidActionException {
+        if (mage == null || target == null || battlefield == null || characters == null) {
+            throw new InvalidActionException("Combat requires an attacker, target, battlefield, and unit list.");
+        }
+        if (mage.isEliminated() || target.isEliminated()) {
+            throw new InvalidActionException("Eliminated characters cannot heal or be healed.");
+        }
+        if (mage != target || mage.getOwner() != target.getOwner()) {
+            throw new InvalidActionException("Healing the enemy is not allowed.");
+        }
+        if (!characters.contains(mage) || !characters.contains(target)) {
+            throw new InvalidActionException("Both characters must belong to the current battlefield.");
+        }
+        Coordinate from = mage.getPosition();
+        Coordinate to = target.getPosition();
+        if (from == null || to == null ||
+                !battlefield.isWithinBounds(from) || !battlefield.isWithinBounds(to)) {
+            throw new InvalidActionException("Attacker or target is outside the battlefield.");
+        }
+        int rowDelta2 = to.getRow() - from.getRow();
+        int colDelta2 = to.getCol() - from.getCol();
+        if ((rowDelta2 != 0 && colDelta2 != 0) || (rowDelta2 == 0 && colDelta2 == 0)) {
+            throw new InvalidActionException("Attacks must be in a straight horizontal or vertical line.");
+        }
+        int distance2 = Math.abs(rowDelta2) + Math.abs(colDelta2);
+        if (distance2 > 2) {
+            throw new InvalidActionException("Target is outside heal range.");
         }
     }
 }

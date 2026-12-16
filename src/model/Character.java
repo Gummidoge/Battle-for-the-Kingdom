@@ -76,6 +76,10 @@ public abstract class Character {
         return inventory;
     }
 
+    public void setCurrentHealth(int amount) {
+        this.currentHealth = amount;
+    }
+
     public boolean isDefending() {
         return isDefending;
     }
