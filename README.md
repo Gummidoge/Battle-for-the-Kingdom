@@ -20,7 +20,7 @@ The following is a generalized list of contributions from each student. It was v
 
 | Name | Primary Contributions |
 |---|---| 
-| Marina | Movement Controller and Combat Controller classes; BFS pathfinding, custom exceptions, integration testing, automated testing scripts, GitHub Actions CI, movement documentation, console interface implementation |
+| Marina | Movement Controller and Combat Controller classes; BFS pathfinding, custom exceptions, integration testing, automated testing scripts, GitHub Actions CI, movement documentation, console interface implementation; illustrated Swing UI and character sprites, GUI testing |
 | Audrey | Character, Player, Warrior and Game Manager classes; UML diagram and general documentation  |
 | Swan | Item, Health Potion, Inventory, and Inventory Manager classes |
 | Kyle | Mage class, console interface implementation |
@@ -86,8 +86,8 @@ Our package layout closely follows the layout recommended for our first project 
 
 | Package | Files |
 |---|---| 
-| App | `Main.java` |
-| Docs | `MovementController.md`, `UML.pdf` |
+| App | `Main.java`, `ConsoleGame.java`, `VisualGame.java` |
+| Docs | `MovementController.md`, `UML.pdf`, `OOP_Concepts_Report.md` |
 | Model | `Player.java`, `Battlefield.java`, `Coordinate.java`, `Inventory.java`, `Character.java` (and its subclasses), `Tile.java` (and its subclasses), `Item.java` (and its subclasses) |
 | Service | `GameManager.java`, `MovementController.java`, `CombatController.java`, `InventoryManager.java` |
 | Exception | `InvalidMoveException.java`, `InvalidActionException.java` |
@@ -98,19 +98,52 @@ Our package layout closely follows the layout recommended for our first project 
 This specific project was built entirely in VS Code using that program's recommended Java extensions and add-ons, including a JDK. Note that an in-program pdf viewer is required to observe the project's UML diagram.  
 
 
-## Running (W.I.P.)
+## Running the Game
 
-The program is run through a console menu user-interface; the following are options the user can select when presented with the main menu. Note that some of these options will prompt for additional information from the user.
+Requires **JDK 21** and a terminal opened in the repository root. No external Java UI framework is required.
 
-| # | Option | Description |
-|---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 0 | Exit | Terminates the program. |
+### Console game (required assignment interface)
+
+```bash
+bash scripts/run-game.sh
+```
+
+This launches the two-player console game. Type `help` to see available commands and `status` for player and character details. Typical commands include `select 1`, `move 1 0`, `attack 4`, `special` (Warrior Shield), `defend`, `potion 1`, `transfer 2 1`, `end`, and `quit`. An attack or movement can only succeed if the game rules permit it. The current player and turn number are displayed. Defend does **not** end the turn; use `end` to hand control to the other player.
+
+### Illustrated Swing edition (optional graphical interface)
+
+```bash
+bash scripts/run-visual-game.sh
+```
+
+This launches the graphical version on a machine with a desktop display (macOS, Windows, or Linux with Java 21 and GUI support). The script compiles `src/app/VisualGame.java` and opens a Java Swing window.
+
+## Illustrated Swing Interface
+
+`src/app/VisualGame.java` provides a separate visual presentation of the same strategy game. Its interface includes:
+
+- An interactive **8 × 8 board**, including the two obstacle squares and all six starting characters.
+- Six illustrated PNG portraits in `assets/characters/`: blue-themed Warrior, Archer, and Mage for Player 1, and red-themed counterparts for Player 2.
+- Clickable action buttons for **Move, Attack, Special, Defend, Potion, Transfer, End turn, and New game**.
+- A selected-character information panel displaying HP, attack range, damage, class-specific ability status, and inventory item count.
+- Current-player indicator, selection outline, contextual guidance, action log, and victory dialog.
+
+**How to play visually:** Click a living character belonging to the current player; select Move, Attack, Special, or Transfer and then click an appropriate tile/target. Defend, Potion, and (for Warriors) Shield act immediately when available. Use **End turn** to switch players. **New game** resets the board. Invalid actions produce feedback without crashing the application.
+
+### Architecture and implementation
+
+The two user interfaces share the same `model` and `service` packages. `VisualGame` delegates selection, movement, attacks, special abilities, item effects, and turn progression to `GameManager` instead of duplicating the combat or movement rules. `MovementController` and `Pathfinder` validate legal paths; `CombatController` validates combat and special abilities; `InventoryManager` handles potion use and transfers. Swing manages drawing, button input, portraits, and action messages only.
+
+The portraits are loaded at runtime from `assets/characters/*.png`; launch the game from the project root using the included script so those files resolve correctly. If a portrait cannot be loaded, the game falls back to a letter-based tile display for that character.
+
+### Automated testing
+
+```bash
+bash scripts/run-visual-tests.sh
+bash scripts/run-rubric-audit.sh
+```
+
+The visual test script validates compilation, checks all six sprite files, and runs a scripted full console match through victory. The rubric audit checks gameplay and code structure. These tests do not replace manually checking the appearance and button interaction in the graphical window.
 
 ## Notable Design Decisions and Feedback
 
@@ -122,7 +155,7 @@ Some miscellaneous notes:
 
 ## Known Limitations  
 
-- Project has yet to be completed, but so far no issues encountered for the moment.
+- The Swing edition requires a graphical desktop and PNG assets in `assets/characters/`; the console edition runs in a terminal. Automated checks do not validate the graphical layout on every operating system.
 
 Thanks for reading!  
 
@@ -189,30 +222,6 @@ Some general important classes that spring to mind:
 
 More to be added later...
 
-
-## Running the game (Java 21)
-
-From the project root, launch the required two-player console game:
-
-```bash
-bash scripts/run-game.sh
-```
-
-The game begins with Player 1. Type `help` for commands, `status` to view unit numbers and inventories, `select 1` to select your Warrior, `move 1 0` to move, `attack 4` to attack a valid enemy target, `special` (Warrior Shield) or `special 4` (Archer Power Shot or Mage Heal), `defend`, `potion 1`, `transfer 2 1`, `end` to switch players, and `quit` to exit. Each player selects one unit per turn and can move once and perform one action. The game ends when the opposing team has no surviving units.
-
-Optional illustrated Swing edition (requires a graphical desktop and character assets):
-
-```bash
-bash scripts/run-visual-game.sh
-```
-
-## Automated verification
-
-```bash
-bash scripts/run-rubric-audit.sh
-```
-
-The rubric audit checks required code structure and runs gameplay regression suites. See `rubric-audit-report.md` for remaining manual review items.
 
 ## Interface design
 
