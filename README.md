@@ -2,6 +2,12 @@ README
 (updated 12/16/2026)
 
 # Object-Oriented Programming Team Project | Battle for the Kingdom
+## Game Screenshots
+
+### Battle for the Kingdom — Illustrated Edition
+![Battle for the Kingdom - Gameplay](assets/characters/1.png)
+
+![Battle for the Kingdom - Character Selection](assets/characters/2.png)
 
 ## Project Overview
 
