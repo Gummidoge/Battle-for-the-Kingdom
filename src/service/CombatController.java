@@ -38,7 +38,7 @@ public class CombatController {
     public void heal(Mage mage, Character target,
                        Battlefield battlefield, List<Character> characters)
             throws InvalidActionException {
-        validateHeal(attacker, target, battlefield, characters);
+        validateHeal(mage, target, battlefield, characters);
         if (!mage.canUseHeal()) {
             throw new InvalidActionException("No heals left.");
         }
@@ -121,19 +121,19 @@ public class CombatController {
     private void validateHeal(Mage mage, Character target,
                                 Battlefield battlefield, List<Character> characters)
             throws InvalidActionException {
-        if (attacker == null || target == null || battlefield == null || characters == null) {
+        if (mage == null || target == null || battlefield == null || characters == null) {
             throw new InvalidActionException("Combat requires an attacker, target, battlefield, and unit list.");
         }
-        if (attacker.isEliminated() || target.isEliminated()) {
+        if (mage.isEliminated() || target.isEliminated()) {
             throw new InvalidActionException("Eliminated characters cannot heal or be healed.");
         }
-        if (attacker != target || attacker.getOwner() != target.getOwner()) {
+        if (mage != target || mage.getOwner() != target.getOwner()) {
             throw new InvalidActionException("Healing the enemy is not allowed.");
         }
-        if (!characters.contains(attacker) || !characters.contains(target)) {
+        if (!characters.contains(mage) || !characters.contains(target)) {
             throw new InvalidActionException("Both characters must belong to the current battlefield.");
         }
-        Coordinate from = attacker.getPosition();
+        Coordinate from = mage.getPosition();
         Coordinate to = target.getPosition();
         if (from == null || to == null ||
                 !battlefield.isWithinBounds(from) || !battlefield.isWithinBounds(to)) {
