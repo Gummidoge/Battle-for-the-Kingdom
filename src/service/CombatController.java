@@ -140,11 +140,11 @@ public class CombatController {
         }
         int rowDelta2 = to.getRow() - from.getRow();
         int colDelta2 = to.getCol() - from.getCol();
-        if ((rowDelta != 0 && colDelta != 0) || (rowDelta == 0 && colDelta == 0)) {
+        if ((rowDelta2 != 0 && colDelta2 != 0) || (rowDelta2 == 0 && colDelta2 == 0)) {
             throw new InvalidActionException("Attacks must be in a straight horizontal or vertical line.");
         }
-        int distance2 = Math.abs(rowDelta) + Math.abs(colDelta);
-        if (distance > 2) {
+        int distance2 = Math.abs(rowDelta2) + Math.abs(colDelta2);
+        if (distance2 > 2) {
             throw new InvalidActionException("Target is outside heal range.");
         }
     }
