@@ -138,12 +138,12 @@ public class CombatController {
                 !battlefield.isWithinBounds(from) || !battlefield.isWithinBounds(to)) {
             throw new InvalidActionException("Attacker or target is outside the battlefield.");
         }
-        int rowDelta = to.getRow() - from.getRow();
-        int colDelta = to.getCol() - from.getCol();
+        int rowDelta2 = to.getRow() - from.getRow();
+        int colDelta2 = to.getCol() - from.getCol();
         if ((rowDelta != 0 && colDelta != 0) || (rowDelta == 0 && colDelta == 0)) {
             throw new InvalidActionException("Attacks must be in a straight horizontal or vertical line.");
         }
-        int distance = Math.abs(rowDelta) + Math.abs(colDelta);
+        int distance2 = Math.abs(rowDelta) + Math.abs(colDelta);
         if (distance > 2) {
             throw new InvalidActionException("Target is outside heal range.");
         }
