@@ -118,17 +118,18 @@ public class CombatController {
         }
     }
 
+    /** Heal an allied living unit within two straight-line tiles, or the Mage itself. */
     private void validateHeal(Mage mage, Character target,
-                                Battlefield battlefield, List<Character> characters)
+                              Battlefield battlefield, List<Character> characters)
             throws InvalidActionException {
         if (mage == null || target == null || battlefield == null || characters == null) {
-            throw new InvalidActionException("Combat requires an attacker, target, battlefield, and unit list.");
+            throw new InvalidActionException("Healing requires a Mage, target, battlefield, and unit list.");
         }
         if (mage.isEliminated() || target.isEliminated()) {
             throw new InvalidActionException("Eliminated characters cannot heal or be healed.");
         }
-        if (mage != target || mage.getOwner() != target.getOwner()) {
-            throw new InvalidActionException("Healing the enemy is not allowed.");
+        if (mage.getOwner() != target.getOwner()) {
+            throw new InvalidActionException("Healing enemy units is not allowed.");
         }
         if (!characters.contains(mage) || !characters.contains(target)) {
             throw new InvalidActionException("Both characters must belong to the current battlefield.");
@@ -137,15 +138,14 @@ public class CombatController {
         Coordinate to = target.getPosition();
         if (from == null || to == null ||
                 !battlefield.isWithinBounds(from) || !battlefield.isWithinBounds(to)) {
-            throw new InvalidActionException("Attacker or target is outside the battlefield.");
+            throw new InvalidActionException("Mage or target is outside the battlefield.");
         }
-        int rowDelta2 = to.getRow() - from.getRow();
-        int colDelta2 = to.getCol() - from.getCol();
-        if ((rowDelta2 != 0 && colDelta2 != 0) || (rowDelta2 == 0 && colDelta2 == 0)) {
-            throw new InvalidActionException("Attacks must be in a straight horizontal or vertical line.");
+        int rowDelta = Math.abs(to.getRow() - from.getRow());
+        int colDelta = Math.abs(to.getCol() - from.getCol());
+        if (rowDelta != 0 && colDelta != 0) {
+            throw new InvalidActionException("Healing requires a straight horizontal or vertical line.");
         }
-        int distance2 = Math.abs(rowDelta2) + Math.abs(colDelta2);
-        if (distance2 > 2) {
+        if (rowDelta + colDelta > 2) {
             throw new InvalidActionException("Target is outside heal range.");
         }
     }

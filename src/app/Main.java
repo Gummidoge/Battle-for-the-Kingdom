@@ -7,6 +7,7 @@ import model.Player;
 import model.Character;
 import model.Warrior;
 import model.Archer;
+import model.Mage;
 import model.Inventory;
 import model.Item;
 
@@ -31,16 +32,16 @@ public class Main {
         Warrior warrior2 = new Warrior(player2);
         Archer archer1 = new Archer(player1);
         Archer archer2 = new Archer(player2);
-        // Mage mage1 = new Mage(player1);
-        // Mage mage2 = new Mage(player2);
+        Mage mage1 = new Mage(player1);
+        Mage mage2 = new Mage(player2);
 
         // Give each player their characters
         player1.addCharacter(warrior1);
         player2.addCharacter(warrior2);
         player1.addCharacter(archer1);
         player2.addCharacter(archer2);
-        // player1.addCharacter(mage1);
-        // player2.addCharacter(mage2);
+        player1.addCharacter(mage1);
+        player2.addCharacter(mage2);
 
         // Initialize the battlefield and obstacle locations
         Battlefield battlefield = new Battlefield(8, 8);
