@@ -29,7 +29,7 @@ The following is a generalized list of contributions from each student. It was v
 | Marina | Movement Controller and Combat Controller classes; BFS pathfinding, custom exceptions, integration testing, automated testing scripts, GitHub Actions CI, movement documentation, console interface implementation; illustrated Swing UI and character sprites, GUI testing |
 | Audrey | Character, Player, Warrior and Game Manager classes; UML diagram and general documentation  |
 | Swan | Item, Health Potion, Inventory, and Inventory Manager classes |
-| Kyle | Mage class, console interface implementation |
+| Kyle | Mage class, console interface implementation, documentation |
 | Francisco | |
 | Jason | Battlefield, Coordinate, Tile, and Archer classes; Readme documentation |
 
