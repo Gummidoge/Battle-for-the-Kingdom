@@ -41,3 +41,6 @@ jobs:
         run: bash scripts/run-game-manager-tests.sh
       - name: Run Mage healing integration tests
         run: bash scripts/run-mage-tests.sh
+
+      - name: Run playable console smoke test
+        run: bash scripts/run-console-smoke-test.sh
