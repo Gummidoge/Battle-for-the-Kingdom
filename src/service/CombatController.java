@@ -6,6 +6,7 @@ import model.Battlefield;
 import model.Character;
 import model.Coordinate;
 import model.Warrior;
+import model.Mage;
 import java.util.List;
 
 /**
