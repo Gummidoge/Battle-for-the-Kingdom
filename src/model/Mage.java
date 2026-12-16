@@ -32,14 +32,11 @@ public class Mage extends Character {
     //healrange = 2; this is here because I am unsure how the targetting system works right now
 	}
 
-
 	// Checks if Power Shot cooldown is ready
 	public boolean canUseHeal() {
 		return (healCharge != 0);
 	}
 
-
-	// Power Shot use
 	@Override
 	public void useSpecialAbility(Character target) {
 
@@ -68,10 +65,16 @@ public class Mage extends Character {
             target.currentHealth = target.maximumHealth;
 		}
 	}
-	
 
-	// Getter
-	public int gethealCharge() {
+	public int getCurrentHealth() {
+		return currentHealth;
+	}
+
+	public int getMaximumHealth() {
+		return MaximumHealth;
+	}
+
+	public int getHealCharge() {
 		return healCharge;
 	}
 }
