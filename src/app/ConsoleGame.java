@@ -22,6 +22,7 @@ public final class ConsoleGame {
     private final Scanner input;
     private final GameManager game;
     private final List<Character> roster;
+    private int turnNumber = 1;
 
     public ConsoleGame(Scanner input, GameManager game) {
         this.input = input;
@@ -36,7 +37,7 @@ public final class ConsoleGame {
         help();
         board();
         while (!game.isGameOver()) {
-            System.out.print("P" + game.getCurrentPlayer().getNumber() + " ["
+            System.out.print("Turn " + turnNumber + " | P" + game.getCurrentPlayer().getNumber() + " ["
                     + (game.getActiveCharacter() == null ? "choose unit" : game.getActiveCharacter().getName())
                     + "] > ");
             if (!input.hasNextLine()) {
@@ -115,6 +116,7 @@ public final class ConsoleGame {
                     case "pass":
                         game.endTurn();
                         if (!game.isGameOver()) {
+                            turnNumber++;
                             System.out.println("--- Player " + game.getCurrentPlayer().getNumber() + "'s turn ---");
                             board();
                         }

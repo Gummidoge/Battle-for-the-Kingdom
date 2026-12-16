@@ -187,3 +187,32 @@ Some general important classes that spring to mind:
 | Exit      |            |                               |
 
 More to be added later...
+
+
+## Running the game (Java 21)
+
+From the project root, launch the required two-player console game:
+
+```bash
+bash scripts/run-game.sh
+```
+
+The game begins with Player 1. Type `help` for commands, `status` to view unit numbers and inventories, `select 1` to select your Warrior, `move 1 0` to move, `attack 4` to attack a valid enemy target, `special` (Warrior Shield) or `special 4` (Archer Power Shot or Mage Heal), `defend`, `potion 1`, `transfer 2 1`, `end` to switch players, and `quit` to exit. Each player selects one unit per turn and can move once and perform one action. The game ends when the opposing team has no surviving units.
+
+Optional illustrated Swing edition (requires a graphical desktop and character assets):
+
+```bash
+bash scripts/run-visual-game.sh
+```
+
+## Automated verification
+
+```bash
+bash scripts/run-rubric-audit.sh
+```
+
+The rubric audit checks required code structure and runs gameplay regression suites. See `rubric-audit-report.md` for remaining manual review items.
+
+## Interface design
+
+`model.Usable` is the item-effect interface. `Item` implements it, concrete items such as `HealthPotion` supply the `use(Character)` behavior, and `InventoryManager` calls that contract through a `Usable` reference. This allows additional item effects without rewriting inventory use logic.

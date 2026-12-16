@@ -44,3 +44,6 @@ jobs:
 
       - name: Run playable console smoke test
         run: bash scripts/run-console-smoke-test.sh
+
+      - name: Run complete console game and visual asset tests
+        run: bash scripts/run-visual-tests.sh

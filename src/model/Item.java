@@ -1,6 +1,6 @@
 package model;
 
-public abstract class Item {
+public abstract class Item implements Usable {
     private final String name;
     private final String description;
 
