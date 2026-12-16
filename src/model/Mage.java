@@ -61,17 +61,9 @@ public class Mage extends Character {
 		target.heal(20);
 		healCharge--;
 
-    if (target.currentHealth > target.maximumHealth) {
-            target.currentHealth = target.maximumHealth;
+    if (target.getCurrentHealth() > target.getMaximumHealth()) {
+		target.setCurrentHealth(target.getMaximumHealth());
 		}
-	}
-
-	public int getCurrentHealth() {
-		return currentHealth;
-	}
-
-	public int getMaximumHealth() {
-		return MaximumHealth;
 	}
 
 	public int getHealCharge() {
